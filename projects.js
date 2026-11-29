@@ -7,7 +7,7 @@
 //   tur_en  İngilizce tür
 window.PROJELER = [
   { ad: "Yörünge Simülatörü", ad_en: "Orbital Simulator", tur: "Astrodinamik", tur_en: "Celestial mechanics", url: "https://baqikk.github.io/orbital-simulator" },
-  { ad: "Kelime Avcısı", tur: "Kelime bulmacası", tur_en: "Word puzzle", url: "https://baqikk.github.io/kelime-avcisi" },
+  { ad: "Kelime Avcısı", ad_en: "Wordle Hunter", tur: "Kelime bulmacası", tur_en: "Word puzzle", url: "https://baqikk.github.io/kelime-avcisi" },
   { ad: "Gece Bahçesi", tur: "Antrenman", tur_en: "Workout", url: "https://baqikk.github.io/gece-bahcesi" },
 ];
 
