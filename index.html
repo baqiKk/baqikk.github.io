@@ -53,7 +53,6 @@
     <section class="win"><div class="win-b"><ul class="grid">
       <li><a class="card" href="https://baqikk.github.io/orbital-simulator"><h3>Yörünge Simülatörü</h3></a></li>
       <li><a class="card" href="https://baqikk.github.io/kelime-avcisi"><h3>Kelime Avcısı</h3></a></li>
-      <li><a class="card" href="https://baqikk.github.io/ip-sayaci"><h3>İp Sayacı</h3></a></li>
       <li><a class="card" href="https://baqikk.github.io/gece-bahcesi"><h3>Gece Bahçesi</h3></a></li>
       <li><a class="card" href="/araclar/video-to-gif/"><h3>Video → GIF ve Çözünürlük Yükseltme</h3></a></li>
     </ul></div></section>
@@ -76,23 +75,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       var ust = document.createElement("div");
       ust.className = "card-top";
-      var etiket = document.createElement("span");
-      etiket.className = "card-tag";
-      etiket.textContent = p.etiket;
+      var tur = document.createElement("span");
+      tur.className = "card-tag";
+      tur.textContent = p.tur;
       var no = document.createElement("span");
       no.className = "card-no";
       no.textContent = String(i + 1).padStart(2, "0");
-      ust.append(etiket, no);
+      ust.append(tur, no);
 
       var baslik = document.createElement("h3");
       baslik.textContent = p.ad;
-      var aciklama = document.createElement("p");
-      aciklama.textContent = p.aciklama;
       var git = document.createElement("span");
       git.className = "card-go";
       git.textContent = "Aç →";
 
-      a.append(ust, baslik, aciklama, git);
+      a.append(ust, baslik, git);
       li.appendChild(a);
       kutu.appendChild(li);
     });

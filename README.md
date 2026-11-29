@@ -22,10 +22,10 @@ araclar/
 
 ## Yeni proje ya da araç eklemek
 
-`projects.js` içinde ilgili diziye bir satır ekleyin. Kartlar dizideki sırayla gösterilir.
+`projects.js` içinde ilgili diziye bir satır ekleyin. Kartlar dizideki sırayla gösterilir. Kartta uzun açıklama yok: `tur` alanına projenin ne olduğunu 1-2 kelimeyle yazın (ör. "Antrenman"), kartın üstünde vurgulu gösterilir.
 
 ```js
-{ ad: "Proje adı", aciklama: "Kısa açıklama.", url: "https://baqikk.github.io/proje-adi", etiket: "Simülasyon" },
+{ ad: "Proje adı", tur: "Simülasyon", url: "https://baqikk.github.io/proje-adi" },
 ```
 
 - **`PROJELER`**: kendi reposunda yaşayan büyük projeler (`baqikk/proje-adi` → `https://baqikk.github.io/proje-adi`).
