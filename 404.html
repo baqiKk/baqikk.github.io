@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sayfa bulunamadı — baqikk</title>
+<title data-en="Page not found — baqikk">Sayfa bulunamadı — baqikk</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05080b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){var l;try{l=localStorage.getItem("baqikk_lang")}catch(e){}if(l!=="tr"&&l!=="en"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^tr/i.test(n)?"tr":"en"}document.documentElement.lang=l})()</script>
 <script>(function(){var m;try{m=JSON.parse(localStorage.getItem("ka_mode"))}catch(e){}if(m!=="light"&&m!=="dark")m=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.mode=m})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +15,7 @@
 <link rel="stylesheet" href="/tema.css">
 <link rel="stylesheet" href="/style.css">
 <script src="/tema.js" defer></script>
+<script src="/dil.js" defer></script>
 </head>
 <body>
 <header class="shell bar" data-fx-blur>
@@ -21,19 +23,22 @@
     <svg class="brand-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5c.6 6 3.5 8.9 9.5 9.5-6 .6-8.9 3.5-9.5 9.5-.6-6-3.5-8.9-9.5-9.5 6-.6 8.9-3.5 9.5-9.5Z" stroke-linejoin="round"/></svg>
     <div>
       <h1 lang="en">baqikk</h1>
-      <p>Uzay ve mühendislik · tarayıcıda çalışan küçük işler</p>
+      <p data-en="Space &amp; engineering · small things that run in your browser">Uzay ve mühendislik · tarayıcıda çalışan küçük işler</p>
     </div>
   </div>
-  <div class="modew"><span class="mode-l" id="modeLabel"></span><button class="mode" id="modeBtn" type="button"></button></div>
+  <div class="ctrls">
+    <div class="modew"><span class="mode-l" id="langLabel">Dil</span><button class="mode langb" id="langBtn" type="button">EN</button></div>
+    <div class="modew"><span class="mode-l" id="modeLabel"></span><button class="mode" id="modeBtn" type="button"></button></div>
+  </div>
 </header>
 
 <main class="shell" data-fx-blur>
   <section class="win">
-    <div class="win-h"><h2>Sinyal kayboldu</h2><span class="count">ERR 404</span></div>
+    <div class="win-h"><h2 data-en="Signal lost">Sinyal kayboldu</h2><span class="count">ERR 404</span></div>
     <div class="nf">
       <p class="code">404</p>
-      <p class="lead">Aradığınız sayfa bu yörüngede değil. Adres değişmiş ya da hiç var olmamış olabilir.</p>
-      <a class="back" href="/">← Ana sayfaya dön</a>
+      <p class="lead" data-en="The page you are looking for is not in this orbit. The address may have changed, or it never existed.">Aradığınız sayfa bu yörüngede değil. Adres değişmiş ya da hiç var olmamış olabilir.</p>
+      <a class="back" href="/" data-en="← Back to home">← Ana sayfaya dön</a>
     </div>
   </section>
 </main>

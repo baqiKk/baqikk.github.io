@@ -11,6 +11,7 @@ index.html                 Ana sayfa (Projeler + Araçlar bölümleri)
 projects.js                Proje ve araç listeleri (kartlar buradan çizilir)
 tema.css                   Ortak renkler (gece/gündüz), paneller, tema düğmesi, efekt stilleri
 tema.js                    Gece / gündüz geçişi ve efekti
+dil.js                     TR / EN dil seçimi (otomatik algılama + düğme)
 style.css                  Ana sayfa ve 404 yerleşimi
 favicon.svg                Site simgesi
 404.html                   Bulunamadı sayfası
@@ -25,8 +26,14 @@ araclar/
 `projects.js` içinde ilgili diziye bir satır ekleyin. Kartlar dizideki sırayla gösterilir. Kartta uzun açıklama yok: `tur` alanına projenin ne olduğunu 1-2 kelimeyle yazın (ör. "Antrenman"), kartın üstünde vurgulu gösterilir.
 
 ```js
-{ ad: "Proje adı", tur: "Simülasyon", url: "https://baqikk.github.io/proje-adi" },
+{ ad: "Proje adı", ad_en: "Project name", tur: "Simülasyon", tur_en: "Simulation", url: "https://baqikk.github.io/proje-adi" },
 ```
+
+`ad_en` isteğe bağlıdır: yoksa İngilizce sayfada Türkçe ad özel ad olarak aynen kalır (ör. "Kelime Avcısı").
+
+### Dil (TR / EN)
+
+Site ilk açılışta tarayıcı dili Türkçeyse Türkçe, değilse İngilizce gelir. Sağ üstteki düğmeyle değiştirilen seçim `baqikk_lang` anahtarında saklanır ve sonraki ziyaretlerde otomatik algılamanın önüne geçer. Sayfadaki sabit metinler Türkçe yazılır, İngilizcesi `data-en` özniteliğinde durur (`dil.js` değiştirir). Araç sayfaları yalnızca Türkçedir.
 
 - **`PROJELER`**: kendi reposunda yaşayan büyük projeler (`baqikk/proje-adi` → `https://baqikk.github.io/proje-adi`).
 - **`ARACLAR`**: tek işi yapan küçük yardımcılar. Bu repoda `araclar/<ad>/index.html` olarak durur, `url` alanına `/araclar/<ad>/` yazılır.

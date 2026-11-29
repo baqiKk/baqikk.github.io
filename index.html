@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>baqikk — Uzay ve mühendislik araçları</title>
+<title data-en="baqikk — Space &amp; engineering tools">baqikk — Uzay ve mühendislik araçları</title>
 <meta name="description" content="Uzay ve mühendislik odaklı küçük tarayıcı projeleri ve araçları: yörünge simülatörü, video → GIF dönüştürücü ve daha fazlası.">
 <meta name="theme-color" content="#05080b">
 <link rel="canonical" href="https://baqikk.github.io/">
@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://baqikk.github.io/">
 <meta name="twitter:card" content="summary">
 
+<script>(function(){var l;try{l=localStorage.getItem("baqikk_lang")}catch(e){}if(l!=="tr"&&l!=="en"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^tr/i.test(n)?"tr":"en"}document.documentElement.lang=l})()</script>
 <script>(function(){var m;try{m=JSON.parse(localStorage.getItem("ka_mode"))}catch(e){}if(m!=="light"&&m!=="dark")m=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.mode=m})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +26,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/projects.js" defer></script>
 <script src="/tema.js" defer></script>
+<script src="/dil.js" defer></script>
 </head>
 <body>
 <header class="shell bar" data-fx-blur>
@@ -32,20 +34,23 @@
     <svg class="brand-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5c.6 6 3.5 8.9 9.5 9.5-6 .6-8.9 3.5-9.5 9.5-.6-6-3.5-8.9-9.5-9.5 6-.6 8.9-3.5 9.5-9.5Z" stroke-linejoin="round"/></svg>
     <div>
       <h1 lang="en">baqikk</h1>
-      <p>Uzay ve mühendislik · tarayıcıda çalışan küçük işler</p>
+      <p data-en="Space &amp; engineering · small things that run in your browser">Uzay ve mühendislik · tarayıcıda çalışan küçük işler</p>
     </div>
   </div>
-  <div class="modew"><span class="mode-l" id="modeLabel"></span><button class="mode" id="modeBtn" type="button"></button></div>
+  <div class="ctrls">
+    <div class="modew"><span class="mode-l" id="langLabel">Dil</span><button class="mode langb" id="langBtn" type="button">EN</button></div>
+    <div class="modew"><span class="mode-l" id="modeLabel"></span><button class="mode" id="modeBtn" type="button"></button></div>
+  </div>
 </header>
 
 <main class="shell" data-fx-blur>
   <section class="win" aria-labelledby="h-projeler">
-    <div class="win-h"><h2 id="h-projeler">Projeler</h2><span class="count" id="n-projeler"></span></div>
+    <div class="win-h"><h2 id="h-projeler" data-en="Projects">Projeler</h2><span class="count" id="n-projeler"></span></div>
     <div class="win-b"><ul class="grid" id="projeler"></ul></div>
   </section>
 
   <section class="win" id="araclar" aria-labelledby="h-araclar">
-    <div class="win-h"><h2 id="h-araclar">Araçlar</h2><span class="count" id="n-araclar"></span></div>
+    <div class="win-h"><h2 id="h-araclar" data-en="Tools">Araçlar</h2><span class="count" id="n-araclar"></span></div>
     <div class="win-b"><ul class="grid" id="araclar-liste"></ul></div>
   </section>
 
@@ -66,7 +71,9 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   function ciz(liste, kutuId, sayacId) {
+    var en = document.documentElement.lang === "en";
     var kutu = document.getElementById(kutuId);
+    kutu.textContent = "";
     liste.forEach(function (p, i) {
       var li = document.createElement("li");
       var a = document.createElement("a");
@@ -77,17 +84,19 @@ document.addEventListener("DOMContentLoaded", function () {
       ust.className = "card-top";
       var tur = document.createElement("span");
       tur.className = "card-tag";
-      tur.textContent = p.tur;
+      tur.textContent = (en && p.tur_en) || p.tur;
       var no = document.createElement("span");
       no.className = "card-no";
       no.textContent = String(i + 1).padStart(2, "0");
       ust.append(tur, no);
 
       var baslik = document.createElement("h3");
-      baslik.textContent = p.ad;
+      baslik.textContent = (en && p.ad_en) || p.ad;
+      // İngilizce adı olmayan Türkçe özel adlar Türkçe kurallarla büyük harfe çevrilsin (İ, I)
+      if (en && !p.ad_en) baslik.lang = "tr";
       var git = document.createElement("span");
       git.className = "card-go";
-      git.textContent = "Aç →";
+      git.textContent = en ? "Open →" : "Aç →";
 
       a.append(ust, baslik, git);
       li.appendChild(a);
@@ -95,8 +104,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     document.getElementById(sayacId).textContent = String(liste.length).padStart(2, "0");
   }
-  ciz(window.PROJELER || [], "projeler", "n-projeler");
-  ciz(window.ARACLAR || [], "araclar-liste", "n-araclar");
+  function hepsi() {
+    ciz(window.PROJELER || [], "projeler", "n-projeler");
+    ciz(window.ARACLAR || [], "araclar-liste", "n-araclar");
+  }
+  hepsi();
+  document.addEventListener("langchange", hepsi);
   document.getElementById("yil").textContent = new Date().getFullYear();
 });
 </script>

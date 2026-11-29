@@ -18,6 +18,10 @@ main.shell{flex:1;display:grid;gap:14px;align-content:start}
 .brand h1{margin:0;font:700 17px/1 var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .brand p{margin:5px 0 0;font:500 10px/1.2 var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
+/* sağ üst denetimler: dil + tema */
+.ctrls{display:flex;align-items:flex-end;gap:8px;flex:none}
+.langb{font:600 12px/1 var(--f-disp);letter-spacing:.08em}
+
 /* bölüm başlığındaki sayaç */
 .win-h .count{font:500 10.5px/1 var(--f-mono);color:var(--faint)}
 .win-h .note{font:500 10px/1 var(--f-disp);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}

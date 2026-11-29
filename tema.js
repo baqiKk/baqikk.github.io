@@ -11,7 +11,7 @@ const ICON_FLASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICON_SMOKE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="7.6" y="7.5" width="8.4" height="15" rx="1.1"/><path d="M9.4 7.5V5h4.8v2.5"/><path d="M14.2 5.1l2.9 1.1v7.6"/><circle cx="8.2" cy="3.6" r="1.7"/><path d="M9.6 4.2l.9.8"/><rect x="7.6" y="10.2" width="8.4" height="1.4" fill="currentColor" stroke="none"/><rect x="7.6" y="18.6" width="8.4" height="1.4" fill="currentColor" stroke="none"/></svg>';
 const modeBtn=document.getElementById("modeBtn"); if(!modeBtn)return;
 function applyMode(m){document.documentElement.dataset.mode=m; const l=m==="light";
-  modeBtn.innerHTML=l?ICON_SMOKE:ICON_FLASH; const lb=document.getElementById("modeLabel"); if(lb)lb.textContent=l?"Aydınlık mod":"Karanlık mod"; const t=l?"Gece moduna geç":"Gündüz moduna geç"; modeBtn.title=t; modeBtn.setAttribute("aria-label",t);
+  modeBtn.innerHTML=l?ICON_SMOKE:ICON_FLASH; const en=document.documentElement.lang==="en"; const lb=document.getElementById("modeLabel"); if(lb)lb.textContent=l?(en?"Light mode":"Aydınlık mod"):(en?"Dark mode":"Karanlık mod"); const t=l?(en?"Switch to night mode":"Gece moduna geç"):(en?"Switch to day mode":"Gündüz moduna geç"); modeBtn.title=t; modeBtn.setAttribute("aria-label",t);
   document.dispatchEvent(new Event("modechange"))}
 (function(){let m=S.get("ka_mode",null);
   if(!m){const h=document.documentElement.getAttribute("data-theme");
@@ -96,4 +96,6 @@ modeBtn.onclick=()=>{
   };
 };
 
+// dil değişince (dil.js) düğme yazıları da değişsin
+document.addEventListener("langchange",()=>applyMode(document.documentElement.dataset.mode==="light"?"light":"dark"));
 })();
