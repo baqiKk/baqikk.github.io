@@ -11,14 +11,14 @@ a{color:inherit}
 /* arka plan Satürn'ü (saturn.js çizer): sağ altta, ekrandan taşan karanlık siluet.
    body: gövde (arka plandan koyu) · band: gövdedeki çok soluk bantlar · ring: halkalar
    rim: ışık tarafındaki ince kenar ışığı · glow: çevresindeki atmosfer ışıması */
-:root{--sat-body:#010203;--sat-band:#0d1418;--sat-ring:#4f6670;--sat-rim:#9fd6e4;--sat-glow:#9fd6e4}
+:root{--sat-body:#010203;--sat-band:#0b1114;--sat-ring:#33434a;--sat-rim:#9fd6e4;--sat-glow:#9fd6e4}
 :root[data-mode="light"]{--sat-body:#2b2721;--sat-band:#3b362e;--sat-ring:#5c5446;--sat-rim:#fffaf0;--sat-glow:#8a7f6a}
 .bg-saturn-wrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .bg-saturn{position:absolute;right:0;bottom:0;width:clamp(640px,125vmin,1500px);aspect-ratio:1;
-  transform:translate(30%,32%);opacity:.75}
-:root[data-mode="light"] .bg-saturn{opacity:.32}
+  transform:translate(30%,32%);opacity:.6}
+:root[data-mode="light"] .bg-saturn{opacity:.24}
 .bg-saturn svg{display:block;width:100%;height:100%}
-@media (max-width:700px){.bg-saturn{transform:translate(34%,30%);opacity:.6}:root[data-mode="light"] .bg-saturn{opacity:.24}}
+@media (max-width:700px){.bg-saturn{transform:translate(34%,30%);opacity:.5}:root[data-mode="light"] .bg-saturn{opacity:.18}}
 main.shell{flex:1;display:grid;gap:14px;align-content:start}
 
 /* üst durum çubuğu */

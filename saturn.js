@@ -66,14 +66,14 @@
   <defs>
     <!-- gezegenin çevresindeki ince atmosfer ışıması: siluetin kenarını belli eder -->
     <radialGradient id="satGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0.78" stop-color="${v("glow")}" stop-opacity="0.22"/>
-      <stop offset="0.86" stop-color="${v("glow")}" stop-opacity="0.08"/>
+      <stop offset="0.78" stop-color="${v("glow")}" stop-opacity="0.12"/>
+      <stop offset="0.86" stop-color="${v("glow")}" stop-opacity="0.04"/>
       <stop offset="1" stop-color="${v("glow")}" stop-opacity="0"/>
     </radialGradient>
     <!-- kenar ışığı: sol üstte en parlak, sağ alta doğru söner -->
     <linearGradient id="satRim" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
-      <stop offset="0" stop-color="${v("rim")}" stop-opacity="0.9"/>
-      <stop offset="0.25" stop-color="${v("rim")}" stop-opacity="0.35"/>
+      <stop offset="0" stop-color="${v("rim")}" stop-opacity="0.45"/>
+      <stop offset="0.25" stop-color="${v("rim")}" stop-opacity="0.15"/>
       <stop offset="0.44" stop-color="${v("rim")}" stop-opacity="0"/>
     </linearGradient>
     <!-- gövdenin ışık tarafında çok hafif yansıma: küreye hacim verir -->
@@ -108,7 +108,7 @@
       ${bands}
     </g>
     <!-- kenar ışığı -->
-    <ellipse cx="${CX}" cy="${CY}" rx="${R - 1}" ry="${RP - 1}" fill="none" stroke="url(#satRim)" stroke-width="3"/>
+    <ellipse cx="${CX}" cy="${CY}" rx="${R - 1}" ry="${RP - 1}" fill="none" stroke="url(#satRim)" stroke-width="2.2"/>
 
     <!-- halkanın ön yarısı (gezegenin önünde) -->
     <g transform="${ringT}" clip-path="url(#satFront)">${rings}</g>
